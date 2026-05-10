@@ -1,0 +1,645 @@
+// Universal Playground Styles
+// Based on Chrome Extension playground styles with improvements
+
+.playground-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background: var(--midscene-surface, #fff);
+  color: var(--midscene-text-primary, inherit);
+  position: relative;
+
+  .command-form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+  }
+
+  // Context Preview Section
+  .context-preview-section {
+    flex-shrink: 0;
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  // Main Dialog Area
+  .middle-dialog-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+
+    .clear-button-container {
+      position: absolute;
+      top: 16px;
+      right: 0;
+      z-index: 10;
+
+      .clear-button {
+        opacity: 0.7;
+        transition: opacity 0.2s;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+
+    .info-list-container {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-top: 16px;
+      padding-bottom: 16px;
+
+      .ant-list {
+        .ant-list-item {
+          border-bottom: none;
+          padding: 0;
+
+          .ant-card {
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f0f0f0;
+
+            &:hover {
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            }
+
+            .ant-card-body {
+              padding: 12px;
+            }
+          }
+        }
+
+        .ant-list-empty-text {
+          color: #999;
+          font-style: italic;
+        }
+      }
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      scrollbar-width: none;
+
+      .list-item {
+        padding: 0 0;
+        border: none;
+        background: none;
+      }
+
+      .playground-empty-state-wrapper {
+        min-height: 100%;
+      }
+
+      .playground-empty-state-wrapper-offset-for-prompt {
+        padding-bottom: 128px;
+      }
+    }
+
+    .scroll-to-bottom-button {
+      position: absolute;
+      bottom: 10px;
+      right: 0;
+      z-index: 10;
+      background: var(--midscene-surface-elevated, #fff);
+      border: 1px solid var(--midscene-border-strong, rgba(0, 0, 0, 0.08));
+
+      &:hover {
+        background: #1890ff;
+
+        .anticon {
+          color: #fff;
+        }
+      }
+
+      .anticon {
+        font-size: 16px;
+        color: #333333;
+      }
+    }
+  }
+
+  // User Message Styles
+  .user-message-container {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 20px 0 30px;
+
+    .user-message-bubble {
+      background: var(--midscene-surface-muted, rgba(242, 244, 247, 1));
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: var(--midscene-text-primary, rgba(0, 0, 0, 0.85));
+      display: inline-block;
+      max-width: 80%;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 400;
+    }
+  }
+
+  // Progress Message Styles
+  .progress-action-item {
+    background: var(--midscene-surface-muted, #f2f4f7);
+    color: var(--midscene-text-primary, #000);
+    font-size: 14px;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 8px;
+    padding: 0 12px;
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0;
+
+    .progress-status-icon {
+      margin-left: 4px;
+
+      &.loading {
+        color: #1890ff;
+      }
+
+      &.completed {
+        color: #52c41a;
+      }
+
+      &.error {
+        color: #ff4d4f;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .progress-description {
+    font-size: 14px;
+    line-height: 22px;
+    padding: 8px 0;
+    display: inline-block;
+  }
+
+  // System Message Styles
+  .system-message-container {
+    display: flex;
+    flex-direction: column;
+
+    .system-message-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+
+      .system-message-title {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 100%;
+      }
+    }
+
+    .system-message-content {
+      color: var(--midscene-text-primary, rgba(0, 0, 0, 0.85));
+      font-size: 14px;
+
+      .system-message-text {
+        font-size: 14px;
+        line-height: 25px;
+        color: var(--midscene-text-primary, rgba(0, 0, 0, 0.85));
+      }
+
+      .error-message {
+        color: #e51723;
+        word-break: break-word;
+        background-color: #fff;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        font-size: 14px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: flex-start;
+
+        .divider {
+          width: 1px;
+          background-color: #e6e8eb;
+          margin: 0 8px 0 0;
+          flex-shrink: 0;
+          align-self: stretch;
+          min-height: 20px;
+        }
+      }
+
+      .loading-progress-text {
+        margin-top: 8px;
+        padding: 8px 12px;
+        background: #f6f8fa;
+        border-left: 3px solid #1890ff;
+        border-radius: 4px;
+        font-size: 13px;
+        color: #666;
+      }
+    }
+  }
+
+  // Separator Styles
+  .new-conversation-separator {
+    flex-shrink: 0;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    .separator-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--midscene-divider, #e8e8e8);
+    }
+
+    .separator-text-container {
+      background-color: var(--midscene-surface, #fff);
+      padding: 0 16px;
+      position: relative;
+      z-index: 1;
+
+      .separator-text {
+        font-size: 12px;
+        color: var(--midscene-text-tertiary, #999);
+        background-color: var(--midscene-surface, #fff);
+      }
+    }
+  }
+
+  // Collapsible progress group header (only shown when
+  // `UniversalPlaygroundConfig.collapsibleProgressGroup` is enabled).
+  .progress-group-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    color: var(--midscene-text-tertiary, rgba(0, 0, 0, 0.5));
+    padding: 0 4px;
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 15px;
+    user-select: none;
+
+    &:hover {
+      color: var(--midscene-text-secondary, rgba(0, 0, 0, 0.7));
+    }
+
+    .progress-group-toggle-chevron {
+      font-size: 10px;
+      transition: transform 0.15s ease-out;
+    }
+
+    &.is-collapsed .progress-group-toggle-chevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  // Bottom Input Section
+  .bottom-input-section {
+    flex-shrink: 0;
+    background-color: var(--midscene-surface, #fff);
+    padding: 16px 0 0 0;
+  }
+
+  // Version Info Section
+  .version-info-section {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .version-text {
+    font-size: 12px;
+    color: #999;
+    text-align: center;
+  }
+
+  // Hidden result ref
+  .hidden-result-ref {
+    display: none;
+  }
+
+  // Additional compatibility styles from original playground
+  .playground-description {
+    margin-bottom: 32px;
+
+    .description-zh {
+      font-size: 16px;
+      color: #333333;
+      margin: 0 0 8px 0;
+      line-height: 1.5;
+    }
+
+    .description-en {
+      font-size: 14px;
+      color: #666666;
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+
+  .config-section {
+    margin-bottom: 24px;
+
+    .config-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333333;
+      margin: 0 0 16px 0;
+    }
+
+    .config-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+
+      .config-check {
+        color: #52c41a;
+        font-size: 16px;
+      }
+
+      .config-label {
+        font-size: 14px;
+        color: #333333;
+      }
+    }
+
+    .config-link {
+      color: #1890ff;
+      text-decoration: none;
+      font-size: 14px;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+/*
+ * --- Conversation skin ---
+ *
+ * Shared skin used by `PlaygroundConversationPanel` across Studio and the
+ * standalone playground apps. Renders consecutive progress steps as a
+ * stair-stepped column, tightens message spacing, and adopts the compact
+ * bubble/input treatment previously unique to the Studio shell.
+ */
+.playground-container.playground-conversation-skin {
+  .middle-dialog-area .info-list-container {
+    padding: 20px 16px 32px;
+  }
+
+  .middle-dialog-area .info-list-container .ant-list-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .middle-dialog-area .info-list-container .list-item {
+    padding: 0;
+  }
+
+  .user-message-container {
+    margin: 0;
+  }
+
+  .user-message-container .user-message-bubble {
+    max-width: min(80%, 280px);
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .bottom-input-section {
+    flex-shrink: 0;
+    background: var(--midscene-surface);
+    padding: 12px;
+  }
+
+  .list-item:has(.progress-action-item) {
+    position: relative;
+    padding-left: 0;
+  }
+
+  // Pill + description stack as plain blocks; vertical spacing is set via
+  // explicit `margin-top: 8px` on the description below so it matches the
+  // 8px we get between consecutive list-items (16px list gap minus the
+  // -8px margin-top below).
+  .list-item > div:has(> .progress-action-item) {
+    display: block;
+  }
+
+  .progress-action-item {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    height: 28px;
+    align-items: center;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 2px 12px 2px 4px;
+    margin: 0 0 0 24px;
+    border-radius: 38px;
+    background: rgba(0, 0, 0, 0.08);
+    color: rgba(0, 0, 0, 0.7);
+    font-family: Inter, sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0;
+  }
+
+  .progress-action-item .progress-status-icon {
+    display: inline-flex;
+    width: 16px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0;
+    font-size: 16px;
+  }
+
+  // Description wrapper: the visualiser renders descriptions inside an
+  // unclassed `<div>` right after the pill span. The `margin-top: 8px`
+  // here gives the pill exactly 8px of breathing room below it — the same
+  // distance we use above the pill (between consecutive list-items).
+  .progress-action-item + div {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+    width: 100%;
+  }
+
+  .progress-description {
+    padding: 0;
+    margin: 0;
+    color: rgba(0, 0, 0, 0.85);
+  }
+
+  .system-message-content,
+  .system-message-content .system-message-text {
+    font-size: 14px;
+    line-height: 22px;
+    color: rgba(0, 0, 0, 0.85);
+  }
+
+  // Ant-list's 16px row gap would visibly outpace the 8px intra-step
+  // gap; pull each subsequent progress item up by 8px to equalise.
+  .list-item:has(.progress-action-item)
+    + .list-item:has(.progress-action-item) {
+    margin-top: -8px;
+  }
+
+  // Vertical connector — drawn for every progress step so the line covers
+  // the whole run, including the final step. Sits 4px to the right of the
+  // "Execution Flow" header text (which starts at the toggle button's 4px
+  // left padding). Default span: top 0 to bottom -16px so adjacent segments
+  // bridge the list-item gap.
+  .list-item:has(.progress-action-item)::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: -16px;
+    width: 1px;
+    background: rgba(0, 0, 0, 0.08);
+    pointer-events: none;
+  }
+
+  // First step in a run: nudge the line down so it clears the
+  // "Execution Flow" toggle header above the pill.
+  .list-item:not(.list-item:has(.progress-action-item) + .list-item):has(
+      .progress-action-item
+    )::after {
+    top: 23px;
+  }
+
+  // Last step in a run: stop the line at the pill's bottom instead of
+  // extending into the gap that follows.
+  .list-item:has(.progress-action-item):not(
+      :has(+ .list-item .progress-action-item)
+    )::after {
+    bottom: 0;
+  }
+
+  .progress-group-toggle {
+    padding-left: 4px;
+    margin: 0 0 8px;
+  }
+}
+
+// Dark mode palette for the conversation skin — rgba(0,0,0,0.08) on a dark
+// surface is invisible, flip every channel.
+[data-theme='dark'] .playground-container.playground-conversation-skin {
+  .progress-action-item {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .list-item:has(.progress-action-item)::after {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .system-message-content,
+  .system-message-content .system-message-text,
+  .progress-description {
+    color: var(--midscene-text-primary);
+  }
+}
+
+// Dark mode styles
+[data-theme='dark'] {
+  .universal-playground {
+    .error-hint {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .status-indicator {
+      color: #f8fafd;
+
+      &.error {
+        color: #ff4d4f;
+      }
+
+      &.success {
+        color: #52c41a;
+      }
+    }
+
+    .operation-label {
+      color: #f8fafd;
+    }
+
+    .alert-message {
+      color: #f8fafd;
+      background-color: rgba(82, 38, 7, 0.3);
+    }
+
+    .operation-item {
+      .operation-icon-wrapper {
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+
+      .operation-content {
+        background-color: transparent;
+
+        .operation-title {
+          color: rgba(255, 255, 255, 0.45);
+        }
+      }
+    }
+
+    .playground-footer {
+      background-color: rgba(255, 255, 255, 0.04);
+
+      .status-text {
+        color: #f8fafd;
+      }
+    }
+
+    .results-info {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .result-section {
+      .result-title {
+        color: #f8fafd;
+      }
+
+      .result-details {
+        color: #f8fafd;
+      }
+
+      .result-value {
+        color: #f8fafd;
+
+        &.success {
+          color: #52c41a;
+        }
+
+        &.error {
+          color: #ff4d4f;
+        }
+      }
+    }
+  }
+}

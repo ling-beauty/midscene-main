@@ -1,0 +1,27 @@
+{
+  "extends": "../shared/tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "sourceMap": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@midscene/shared/constants": ["../shared/src/constants/index.ts"]
+    },
+    "rootDir": "src",
+    "target": "ES2022",
+    "types": ["react", "node"],
+    "declarationDir": "dist/types"
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../playground"
+    },
+    {
+      "path": "../visualizer"
+    },
+    {
+      "path": "../shared"
+    }
+  ]
+}
