@@ -1,0 +1,15 @@
+node_modules
+dist
+extension_output
+web-ext-profile
+.cursor
+.claude
+**/.claude
+**/.agents
+**/CLAUDE.md
+**/AGENTS.md
+!CLAUDE.md
+!AGENTS.md
+.cursor/rules/nx-rules.mdc
+.github/instructions/nx.instructions.md
+.gemini-clipboard
