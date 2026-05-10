@@ -136,6 +136,23 @@ export const injectScript = async (currentTab: chrome.tabs.Tab | null) => {
   }
 };
 
+/** 导出用：去掉截图相关字段，保留 domExport 及其余业务字段 */
+export function stripScreenshotFieldsFromEvents(
+  events: ChromeRecordedEvent[],
+): Omit<
+  ChromeRecordedEvent,
+  'screenshotBefore' | 'screenshotAfter' | 'screenshotWithBox'
+>[] {
+  return events.map(
+    ({
+      screenshotBefore: _b,
+      screenshotAfter: _a,
+      screenshotWithBox: _w,
+      ...rest
+    }) => rest,
+  );
+}
+
 // Export session events to file
 export const exportEventsToFile = (
   events: ChromeRecordedEvent[],
@@ -157,6 +174,60 @@ export const exportEventsToFile = (
 
   URL.revokeObjectURL(url);
   message.success(`「${sessionName}」的事件已导出`);
+};
+
+/** 导出含 domExport 的事件 JSON（不含任何截图字段） */
+export const exportDomEventsToFile = (
+  events: ChromeRecordedEvent[],
+  sessionName: string,
+) => {
+  if (events.length === 0) {
+    message.warning('没有可导出的事件');
+    return;
+  }
+
+  const payload = stripScreenshotFieldsFromEvents(events);
+  const dataStr = JSON.stringify(payload, null, 2);
+  const dataBlob = new Blob([dataStr], { type: 'application/json' });
+  const url = URL.createObjectURL(dataBlob);
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${sessionName}-dom-${new Date().toISOString().slice(0, 19)}.json`;
+  link.click();
+
+  URL.revokeObjectURL(url);
+  message.success(`「${sessionName}」的 DOM 事件数据已导出`);
+};
+
+/** 将所有会话的 DOM 事件合并为一个 JSON 下载（不含截图） */
+export const exportAllSessionsDomToFile = (sessions: RecordingSession[]) => {
+  const sessionsWithEvents = sessions.filter((s) => s.events.length > 0);
+  if (sessionsWithEvents.length === 0) {
+    message.warning('没有包含事件的会话可导出');
+    return;
+  }
+
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    sessions: sessionsWithEvents.map((s) => ({
+      id: s.id,
+      name: s.name,
+      url: s.url,
+      createdAt: s.createdAt,
+      events: stripScreenshotFieldsFromEvents(s.events),
+    })),
+  };
+
+  const dataStr = JSON.stringify(payload, null, 2);
+  const dataBlob = new Blob([dataStr], { type: 'application/json' });
+  const url = URL.createObjectURL(dataBlob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `midscene-all-dom-events-${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+  message.success('全部 DOM 事件数据已导出');
 };
 
 export const generateSessionName = () => {

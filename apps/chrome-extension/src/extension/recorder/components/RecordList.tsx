@@ -2,9 +2,10 @@ import {
   DeleteOutlined,
   DownloadOutlined,
   EditOutlined,
+  FileSearchOutlined,
   PlusOutlined,
 } from '@ant-design/icons';
-import { Alert, Button, Empty, List, Popconfirm } from 'antd';
+import { Alert, Button, Empty, List, Popconfirm, Tooltip } from 'antd';
 import type React from 'react';
 import type { RecordingSession } from '../../../store';
 import './RecordList.less';
@@ -16,7 +17,10 @@ interface RecordListProps {
   onEditSession: (session: RecordingSession) => void;
   onDeleteSession: (sessionId: string) => void;
   onExportSession: (session: RecordingSession) => void;
+  /** 导出含 DOM 信息、不含截图的 JSON */
+  onExportSessionDom: (session: RecordingSession) => void;
   onExportAllEvents: () => void;
+  onExportAllDomEvents: () => void;
   onViewDetail: (session: RecordingSession) => void;
   isExtensionMode: boolean;
   handleCreateNewSession: () => void;
@@ -28,7 +32,9 @@ export const RecordList: React.FC<RecordListProps> = ({
   onEditSession,
   onDeleteSession,
   onExportSession,
+  onExportSessionDom,
   onExportAllEvents,
+  onExportAllDomEvents,
   onViewDetail,
   isExtensionMode,
   handleCreateNewSession,
@@ -47,12 +53,20 @@ export const RecordList: React.FC<RecordListProps> = ({
 
       {/* Export All Events Button */}
       {hasEventsToExport && (
-        <div className="h-[30px] font-bold text-[14px] p-[5px]">
-          <span>导出全部</span>
-          <DownloadOutlined
-            onClick={onExportAllEvents}
-            className="cursor-pointer float-right"
-          />
+        <div className="h-[30px] font-bold text-[14px] p-[5px] flex items-center justify-end gap-3">
+          <span className="flex-1">导出全部</span>
+          <Tooltip title="含截图等完整事件（ZIP）">
+            <DownloadOutlined
+              onClick={onExportAllEvents}
+              className="cursor-pointer"
+            />
+          </Tooltip>
+          <Tooltip title="仅 DOM 相关字段（无截图，JSON）">
+            <FileSearchOutlined
+              onClick={onExportAllDomEvents}
+              className="cursor-pointer"
+            />
+          </Tooltip>
         </div>
       )}
 
@@ -121,18 +135,33 @@ export const RecordList: React.FC<RecordListProps> = ({
                     />
                   </div>
                   <div className="w-px h-5 bg-[rgba(0, 0, 0, 0.04)]" />
-                  <div className="flex items-center justify-center flex-1">
-                    <Button
-                      type="text"
-                      icon={<DownloadOutlined />}
-                      size="small"
-                      className="!w-4 !h-4 !p-0 !border-0 !bg-transparent !text-[#595959] hover:!text-blue-500 hover:!bg-transparent focus:!bg-transparent !shadow-none disabled:!text-gray-300"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onExportSession(session);
-                      }}
-                      disabled={session.events.length === 0}
-                    />
+                  <div className="flex items-center justify-center flex-1 gap-0.5">
+                    <Tooltip title="导出完整事件（含截图）">
+                      <Button
+                        type="text"
+                        icon={<DownloadOutlined />}
+                        size="small"
+                        className="!w-4 !h-4 !p-0 !border-0 !bg-transparent !text-[#595959] hover:!text-blue-500 hover:!bg-transparent focus:!bg-transparent !shadow-none disabled:!text-gray-300"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onExportSession(session);
+                        }}
+                        disabled={session.events.length === 0}
+                      />
+                    </Tooltip>
+                    <Tooltip title="导出 DOM 数据（无截图）">
+                      <Button
+                        type="text"
+                        icon={<FileSearchOutlined />}
+                        size="small"
+                        className="!w-4 !h-4 !p-0 !border-0 !bg-transparent !text-[#595959] hover:!text-blue-500 hover:!bg-transparent focus:!bg-transparent !shadow-none disabled:!text-gray-300"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onExportSessionDom(session);
+                        }}
+                        disabled={session.events.length === 0}
+                      />
+                    </Tooltip>
                   </div>
                   <div className="w-px h-5 bg-[rgba(0, 0, 0, 0.04)]" />
                   <div className="flex items-center justify-center flex-1">

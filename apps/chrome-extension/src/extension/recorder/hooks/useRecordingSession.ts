@@ -8,6 +8,8 @@ import {
 import { recordLogger } from '../logger';
 import {
   exportAllEventsToZip,
+  exportAllSessionsDomToFile,
+  exportDomEventsToFile,
   exportEventsToFile,
   generateDefaultSessionName,
 } from '../utils';
@@ -177,6 +179,19 @@ export const useRecordingSession = (currentTab: chrome.tabs.Tab | null) => {
     exportEventsToFile(session.events, session.name);
   }, []);
 
+  /** 导出含 domExport、不含截图字段的 JSON */
+  const handleExportSessionDom = useCallback((session: RecordingSession) => {
+    if (session.events.length === 0) {
+      message.warning('当前会话没有可导出的事件');
+      return;
+    }
+    recordLogger.info('Exporting session DOM snapshot', {
+      sessionId: session.id,
+      eventsCount: session.events.length,
+    });
+    exportDomEventsToFile(session.events, session.name);
+  }, []);
+
   // Export all sessions events to ZIP
   const handleExportAllEvents = useCallback(async () => {
     recordLogger.info('Exporting all events', {
@@ -194,6 +209,11 @@ export const useRecordingSession = (currentTab: chrome.tabs.Tab | null) => {
     }
   }, [sessions]);
 
+  const handleExportAllDomEvents = useCallback(() => {
+    recordLogger.info('Exporting all sessions as DOM JSON');
+    exportAllSessionsDomToFile(sessions);
+  }, [sessions]);
+
   return {
     // State
     sessions,
@@ -208,6 +228,8 @@ export const useRecordingSession = (currentTab: chrome.tabs.Tab | null) => {
     handleDeleteSession,
     handleSelectSession,
     handleExportSession,
+    handleExportSessionDom,
     handleExportAllEvents,
+    handleExportAllDomEvents,
   };
 };

@@ -86,7 +86,9 @@ export default function Recorder() {
     handleUpdateSession,
     handleDeleteSession,
     handleExportSession,
+    handleExportSessionDom,
     handleExportAllEvents,
+    handleExportAllDomEvents,
   } = sessionHooks;
 
   // Initialize recording control with currentTab
@@ -230,7 +232,9 @@ export default function Recorder() {
         onEditSession={handleEditSession}
         onDeleteSession={handleDeleteSessionWrapper}
         onExportSession={handleExportSession}
+        onExportSessionDom={handleExportSessionDom}
         onExportAllEvents={handleExportAllEvents}
+        onExportAllDomEvents={handleExportAllDomEvents}
         onViewDetail={handleViewDetail}
         isExtensionMode={isExtensionMode}
         handleCreateNewSession={handleCreateNewSession}

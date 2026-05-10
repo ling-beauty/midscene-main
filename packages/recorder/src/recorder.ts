@@ -1,6 +1,13 @@
 import { isNotContainerElement } from '@midscene/shared/extractor';
 import { getElementXpath } from '@midscene/shared/extractor';
 
+function resolveTargetClassName(el: HTMLElement): string | undefined {
+  if (typeof el.className === 'string') {
+    return el.className;
+  }
+  return el.getAttribute('class') ?? undefined;
+}
+
 const DEBUG = localStorage.getItem('DEBUG') === 'true'; // Based on process.env.NODE_ENV
 // localStorage.setItem('DEBUG', 'true');
 
@@ -31,6 +38,34 @@ function generateHashId(
   return Math.abs(hash).toString(36);
 }
 
+/** 可 JSON 序列化的 DOM 操作快照（替代无法序列化的 HTMLElement） */
+export interface RecordedDomExport {
+  targetTagName?: string;
+  targetId?: string;
+  targetClassName?: string;
+  isLabelClick?: boolean;
+  labelInfo?: {
+    htmlFor?: string;
+    textContent?: string;
+    xpath?: string;
+  };
+  isTrusted?: boolean;
+  detail?: number;
+  inputType?: string;
+  /** 目标节点 outerHTML（过长会截断） */
+  elementOuterHTML?: string;
+  elementXpath?: string;
+  /**
+   * 点击落在子节点（如按钮内文字 span）时，通过 closest 归并到的可交互祖先；
+   * 仅当与真实 target 不是同一节点时填写。
+   */
+  interactionTagName?: string;
+  interactionId?: string;
+  interactionClassName?: string;
+  interactionOuterHTML?: string;
+  interactionXpath?: string;
+}
+
 export interface ChromeRecordedEvent {
   type: 'click' | 'scroll' | 'input' | 'navigation' | 'setViewport' | 'keydown';
   url?: string;
@@ -57,6 +92,8 @@ export interface ChromeRecordedEvent {
   screenshotWithBox?: string;
   timestamp: number;
   hashId: string;
+  /** 由页面端序列化的 DOM 相关信息，用于导出无截图 JSON */
+  domExport?: RecordedDomExport;
 }
 
 // Event type definition
@@ -226,6 +263,9 @@ export class EventRecorder {
         ...elementRect,
       }),
       element: target,
+      targetTagName: target.tagName,
+      targetId: target.id || undefined,
+      targetClassName: resolveTargetClassName(target),
       isLabelClick,
       labelInfo,
       isTrusted: event.isTrusted,
@@ -289,6 +329,15 @@ export class EventRecorder {
             ...elementRect,
           }),
           element: target,
+          targetTagName: isDocument(target)
+            ? '#document'
+            : (target as HTMLElement).tagName,
+          targetId: isDocument(target)
+            ? undefined
+            : (target as HTMLElement).id || undefined,
+          targetClassName: isDocument(target)
+            ? undefined
+            : resolveTargetClassName(target as HTMLElement),
           // pageWidth: window.innerWidth,
           // pageHeight: window.innerHeight,
         };
@@ -329,6 +378,9 @@ export class EventRecorder {
             ...elementRect,
           }),
           element: target,
+          targetTagName: target.tagName,
+          targetId: target.id || undefined,
+          targetClassName: resolveTargetClassName(target),
           inputType: target.type || 'text',
           elementRect,
           pageInfo: {
@@ -511,6 +563,7 @@ export function convertToChromeEvent(
     screenshotWithBox: event.screenshotWithBox,
     timestamp: event.timestamp,
     hashId: event.hashId,
+    domExport: event.domExport,
   };
 }
 

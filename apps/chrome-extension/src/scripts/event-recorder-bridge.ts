@@ -3,8 +3,8 @@
 import {
   type ChromeRecordedEvent,
   type RecordedEvent,
-  convertToChromeEvent,
-  convertToChromeEvents,
+  convertRecordedEventsToChromeWithDom,
+  enrichChromeEventWithDomExport,
 } from '@midscene/recorder';
 
 // Event Recorder Bridge
@@ -15,17 +15,14 @@ interface EventRecorder {
   start(): void;
   stop(): void;
   isActive(): boolean;
-  optimizeEvent(
-    event: ChromeRecordedEvent,
-    events: ChromeRecordedEvent[],
-  ): ChromeRecordedEvent[];
+  optimizeEvent(event: RecordedEvent, events: RecordedEvent[]): RecordedEvent[];
 }
 
 // Extend the global window interface to include EventRecorder
 declare global {
   interface Window {
     EventRecorder?: new (
-      callback: (event: ChromeRecordedEvent) => Promise<void>,
+      callback: (event: RecordedEvent) => Promise<void>,
       sessionId: string,
     ) => EventRecorder;
     recorder: EventRecorder | null;
@@ -68,9 +65,9 @@ if (window?.recorder?.isActive()) {
 }
 
 window.recorder = null;
-let events: ChromeRecordedEvent[] = [];
+let events: RecordedEvent[] = [];
 let debounceTimer: NodeJS.Timeout | null = null;
-let pendingEvents: ChromeRecordedEvent[] | null = null;
+let pendingEvents: RecordedEvent[] | null = null;
 let isPageUnloading = false;
 const eventSendStats = { sent: 0, failed: 0, pending: 0 };
 
@@ -183,32 +180,29 @@ async function initializeRecorder(sessionId: string): Promise<void> {
     return;
   }
 
-  window.recorder = new window.EventRecorder(
-    async (event: ChromeRecordedEvent) => {
-      // Update last activity time when new event occurs
-      lastActivityTime = Date.now();
+  window.recorder = new window.EventRecorder(async (event: RecordedEvent) => {
+    // Update last activity time when new event occurs
+    lastActivityTime = Date.now();
 
-      const optimizedEvent = window.recorder!.optimizeEvent(event, events);
+    const optimizedEvent = window.recorder!.optimizeEvent(event, events);
 
-      // Add event to local array
-      events = optimizedEvent;
+    // Add event to local array
+    events = optimizedEvent;
 
-      console.log('[EventRecorder Bridge] Event processed:', {
-        type: event.type,
-        event,
-        optimizedEvent: optimizedEvent,
-      });
+    console.log('[EventRecorder Bridge] Event processed:', {
+      type: event.type,
+      event,
+      optimizedEvent: optimizedEvent,
+    });
 
-      // Add screenshots to the latest event
-      // Send updated events array to extension
-      sendEventsToExtension(optimizedEvent);
-    },
-    sessionId,
-  );
+    // Add screenshots to the latest event
+    // Send updated events array to extension
+    sendEventsToExtension(optimizedEvent);
+  }, sessionId);
 }
 
 async function sendEventsToExtension(
-  optimizedEvent: ChromeRecordedEvent[],
+  optimizedEvent: RecordedEvent[],
   immediate = false,
 ): Promise<void> {
   // Store the latest events
@@ -343,13 +337,13 @@ async function sendEventsToExtension(
 
 // Send a single event incrementally to the extension (O(1) per event instead of O(n))
 async function sendSingleEvent(
-  event: ChromeRecordedEvent,
+  event: RecordedEvent,
   eventIndex: number,
   totalEvents: number,
 ): Promise<void> {
   const message: ChromeMessage = {
     action: 'event-update',
-    data: convertToChromeEvent(event),
+    data: enrichChromeEventWithDomExport(event),
     eventIndex,
     totalEvents,
   };
@@ -371,10 +365,10 @@ async function sendSingleEvent(
 }
 
 // Send full events array to extension (used only for getEvents requests)
-async function sendEvents(events: ChromeRecordedEvent[]): Promise<void> {
+async function sendEvents(events: RecordedEvent[]): Promise<void> {
   const message = {
     action: 'events',
-    data: convertToChromeEvents(events),
+    data: convertRecordedEventsToChromeWithDom(events),
   } as ChromeMessage;
 
   try {
