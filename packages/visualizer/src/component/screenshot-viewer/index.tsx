@@ -89,16 +89,14 @@ export default function ScreenshotViewer({
             setError(null); // Clear any previous errors
             setLastUpdateTime(Date.now());
           } else {
-            setError('Empty screenshot data received');
+            setError('收到空的截图数据');
           }
         } else {
-          setError('No screenshot data in response');
+          setError('响应中无截图数据');
         }
       } catch (err) {
         console.error('Screenshot fetch error:', err); // Debug log
-        setError(
-          err instanceof Error ? err.message : 'Failed to fetch screenshot',
-        );
+        setError(err instanceof Error ? err.message : '获取截图失败');
       } finally {
         setLoading(false);
       }
@@ -237,7 +235,7 @@ export default function ScreenshotViewer({
     return (
       <div className={`${rootClassName} loading`}>
         <Spin size="large" />
-        <p>Loading screenshot...</p>
+        <p>正在加载截图…</p>
       </div>
     );
   }
@@ -303,7 +301,7 @@ export default function ScreenshotViewer({
               'Screenshot data preview:',
               screenshot.substring(0, 100),
             );
-            setError('Failed to load screenshot image');
+            setError('截图图片加载失败');
           }}
         />
       ) : (
@@ -322,7 +320,7 @@ export default function ScreenshotViewer({
     <div className={rootClassName}>
       <div className="screenshot-header">
         <div className="screenshot-title">
-          <h3>{interfaceInfo?.type ? interfaceInfo.type : 'Device Name'}</h3>
+          <h3>{interfaceInfo?.type ? interfaceInfo.type : '设备名称'}</h3>
         </div>
       </div>
       <div className="screenshot-container">

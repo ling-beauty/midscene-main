@@ -79,7 +79,7 @@ export function BrowserExtensionPlayground({
         try {
           const agent = getAgent(forceSameTabNavigation);
           if (!agent) {
-            throw new Error('Please configure AI settings first');
+            throw new Error('请先配置 AI 设置');
           }
           return agent.page.screenshot();
         } catch (error) {
@@ -92,7 +92,7 @@ export function BrowserExtensionPlayground({
         try {
           const agent = getAgent(forceSameTabNavigation);
           if (!agent) {
-            throw new Error('Please configure AI settings first');
+            throw new Error('请先配置 AI 设置');
           }
           return agent.page.screenshot();
         } catch (error) {
@@ -116,7 +116,7 @@ export function BrowserExtensionPlayground({
         showEnvConfigReminder: true,
       }}
       branding={{
-        title: 'Playground',
+        title: '演练场',
         version: `${extensionVersion}(SDK v${__SDK_VERSION__})`,
       }}
       className="chrome-extension-playground"

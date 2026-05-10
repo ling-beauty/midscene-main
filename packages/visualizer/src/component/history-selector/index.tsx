@@ -174,7 +174,7 @@ export const HistorySelector: React.FC<HistorySelectorProps> = ({
               {/* top title bar */}
               <div className="history-modal-header">
                 <Text strong style={{ fontSize: '16px' }}>
-                  History ({history.length})
+                  历史记录（{history.length}）
                 </Text>
                 <Button
                   size="small"
@@ -189,7 +189,7 @@ export const HistorySelector: React.FC<HistorySelectorProps> = ({
               <div className="history-search-section">
                 <div className="search-input-wrapper">
                   <Input
-                    placeholder="Search"
+                    placeholder="搜索"
                     value={searchText}
                     onChange={(e) => setSearchText(e.target.value)}
                     prefix={<MagnifyingGlass width={18} height={18} />}
@@ -202,7 +202,7 @@ export const HistorySelector: React.FC<HistorySelectorProps> = ({
                     className="clear-button"
                     disabled={history.length === 0}
                   >
-                    Clear
+                    清空
                   </Button>
                 </div>
               </div>
@@ -212,19 +212,19 @@ export const HistorySelector: React.FC<HistorySelectorProps> = ({
                 {history.length === 0 ? (
                   /* no history record */
                   <div className="no-results">
-                    <Text type="secondary">No history record</Text>
+                    <Text type="secondary">暂无历史记录</Text>
                   </div>
                 ) : (
                   <>
                     {renderHistoryGroup(
-                      'Last 7 days',
+                      '最近 7 天',
                       groupedHistory.recent7Days,
                     )}
                     {renderHistoryGroup(
-                      'Last 1 year',
+                      '最近 1 年',
                       groupedHistory.recent1Year,
                     )}
-                    {renderHistoryGroup('Earlier', groupedHistory.older)}
+                    {renderHistoryGroup('更早', groupedHistory.older)}
 
                     {/* no search result */}
                     {searchText &&
@@ -232,9 +232,7 @@ export const HistorySelector: React.FC<HistorySelectorProps> = ({
                       groupedHistory.recent1Year.length === 0 &&
                       groupedHistory.older.length === 0 && (
                         <div className="no-results">
-                          <Text type="secondary">
-                            No matching history record
-                          </Text>
+                          <Text type="secondary">没有匹配的历史记录</Text>
                         </div>
                       )}
                   </>

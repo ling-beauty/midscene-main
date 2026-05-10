@@ -48,7 +48,7 @@ export const RecordList: React.FC<RecordListProps> = ({
       {/* Export All Events Button */}
       {hasEventsToExport && (
         <div className="h-[30px] font-bold text-[14px] p-[5px]">
-          <span>Record All</span>
+          <span>导出全部</span>
           <DownloadOutlined
             onClick={onExportAllEvents}
             className="cursor-pointer float-right"
@@ -58,8 +58,8 @@ export const RecordList: React.FC<RecordListProps> = ({
 
       {!isExtensionMode && (
         <Alert
-          message="Limited Functionality"
-          description="Recording features require Chrome extension environment. Only session management and event viewing are available."
+          message="功能受限"
+          description="录制功能需要在 Chrome 扩展环境中使用，此处仅支持会话管理与事件查看。"
           type="info"
           showIcon
           className="mb-4"
@@ -70,7 +70,7 @@ export const RecordList: React.FC<RecordListProps> = ({
         <Empty
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
           image={Empty.PRESENTED_IMAGE_SIMPLE}
-          description="Start your first recording"
+          description="开始你的第一次录制"
         />
       ) : (
         <List
@@ -99,7 +99,7 @@ export const RecordList: React.FC<RecordListProps> = ({
                   )}
                   <div className="font-normal text-xs leading-[1.67] text-[#595959]">
                     {session.url &&
-                      `URL: ${session.url.slice(0, 50)}${session.url.length > 50 ? '...' : ''}`}
+                      `链接：${session.url.slice(0, 50)}${session.url.length > 50 ? '...' : ''}`}
                   </div>
                   <div className="font-normal text-xs leading-[1.67] text-[#595959]">
                     {new Date(session.createdAt).toLocaleString()}
@@ -137,8 +137,8 @@ export const RecordList: React.FC<RecordListProps> = ({
                   <div className="w-px h-5 bg-[rgba(0, 0, 0, 0.04)]" />
                   <div className="flex items-center justify-center flex-1">
                     <Popconfirm
-                      title="Delete session"
-                      description="Are you sure you want to delete this session?"
+                      title="删除会话"
+                      description="确定要删除该会话吗？"
                       onConfirm={(e) => {
                         e?.stopPropagation();
                         onDeleteSession(session.id);
@@ -170,7 +170,7 @@ export const RecordList: React.FC<RecordListProps> = ({
         icon={<PlusOutlined className="stroke-[2]" />}
         onClick={handleCreateNewSession}
       >
-        New Recording
+        新建录制
       </Button>
     </div>
   );

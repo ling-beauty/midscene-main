@@ -166,7 +166,7 @@ export const useRecordingSession = (currentTab: chrome.tabs.Tab | null) => {
   const handleExportSession = useCallback((session: RecordingSession) => {
     if (session.events.length === 0) {
       recordLogger.warn('No events to export', { sessionId: session.id });
-      message.warning('No events to export in this session');
+      message.warning('当前会话没有可导出的事件');
       return;
     }
 
@@ -182,15 +182,12 @@ export const useRecordingSession = (currentTab: chrome.tabs.Tab | null) => {
     recordLogger.info('Exporting all events', {
       sessionsCount: sessions.length,
     });
-    const hideLoading = message.loading(
-      'Exporting all events to ZIP file...',
-      0,
-    );
+    const hideLoading = message.loading('正在将所有事件导出为 ZIP…', 0);
     try {
       await exportAllEventsToZip(sessions);
-      message.success('Export all events to ZIP file successfully');
+      message.success('全部事件已成功导出为 ZIP 文件');
     } catch (error) {
-      message.error('Failed to export all events to ZIP file');
+      message.error('导出 ZIP 失败');
       throw error;
     } finally {
       hideLoading();

@@ -1,49 +1,49 @@
 // Get placeholder text based on run type
 export const getPlaceholderForType = (type: string): string => {
   if (type === 'aiQuery') {
-    return 'What do you want to query?';
+    return '你想查询什么？';
   }
   if (type === 'aiAssert') {
-    return 'What do you want to assert?';
+    return '你想断言什么？';
   }
   if (type === 'aiTap') {
-    return 'What element do you want to tap?';
+    return '要点击哪个元素？';
   }
   if (type === 'aiDoubleClick') {
-    return 'What element do you want to double-click?';
+    return '要双击哪个元素？';
   }
   if (type === 'aiHover') {
-    return 'What element do you want to hover over?';
+    return '要在哪个元素上悬停？';
   }
   if (type === 'aiInput') {
-    return 'Format: <value> | <element>\nExample: hello world | search box';
+    return '格式：<内容> | <元素描述>\n示例：hello world | 搜索框';
   }
   if (type === 'aiRightClick') {
-    return 'What element do you want to right-click?';
+    return '要右键哪个元素？';
   }
   if (type === 'aiKeyboardPress') {
-    return 'Format: <key> | <element (optional)>\nExample: Enter | text field';
+    return '格式：<按键> | <元素（可选）>\n示例：Enter | 文本框';
   }
   if (type === 'aiScroll') {
-    return 'Format: <direction> <amount> | <element (optional)>\nExample: down 500 | main content';
+    return '格式：<方向> <距离> | <元素（可选）>\n示例：down 500 | 正文区域';
   }
   if (type === 'aiLocate') {
-    return 'What element do you want to locate?';
+    return '要定位哪个元素？';
   }
   if (type === 'aiBoolean') {
-    return 'What do you want to check (returns true/false)?';
+    return '要检查什么（返回 true/false）？';
   }
   if (type === 'aiNumber') {
-    return 'What number do you want to extract?';
+    return '要提取哪个数字？';
   }
   if (type === 'aiString') {
-    return 'What text do you want to extract?';
+    return '要提取哪段文本？';
   }
   if (type === 'aiAsk') {
-    return 'What do you want to ask?';
+    return '你想问什么？';
   }
   if (type === 'aiWaitFor') {
-    return 'What condition do you want to wait for?';
+    return '要等待什么条件成立？';
   }
-  return 'What do you want to do?';
+  return '你想执行什么操作？';
 };

@@ -217,7 +217,7 @@ export default function Recorder() {
           height: '200px',
         }}
       >
-        <div>Loading sessions...</div>
+        <div>正在加载会话…</div>
       </div>
     );
   }

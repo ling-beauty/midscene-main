@@ -70,7 +70,7 @@ export function PlaygroundPopup() {
     {
       key: 'playground',
       icon: <SendOutlined />,
-      label: 'Playground',
+      label: '演练场',
       onClick: () => {
         setCurrentMode('playground');
         setPopupTab('playground');
@@ -79,7 +79,7 @@ export function PlaygroundPopup() {
     },
     {
       key: 'recorder',
-      label: 'Recorder (Preview)',
+      label: '录制（预览）',
       icon: <VideoCameraOutlined />,
       onClick: () => {
         setCurrentMode('recorder');
@@ -90,7 +90,7 @@ export function PlaygroundPopup() {
     {
       key: 'bridge',
       icon: <ApiOutlined />,
-      label: 'Bridge Mode',
+      label: '桥接模式',
       onClick: () => {
         setCurrentMode('bridge');
         setPopupTab('bridge');
@@ -154,10 +154,10 @@ export function PlaygroundPopup() {
             </Dropdown>
             <span className="nav-title">
               {currentMode === 'playground'
-                ? 'Playground'
+                ? '演练场'
                 : currentMode === 'recorder'
-                  ? 'Recorder'
-                  : 'Bridge Mode'}
+                  ? '录制'
+                  : '桥接模式'}
             </span>
           </div>
           <div className="nav-right">

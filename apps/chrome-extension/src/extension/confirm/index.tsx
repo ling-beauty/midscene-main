@@ -72,15 +72,13 @@ function ConfirmDialog() {
       <div className="confirm-dialog">
         <div className="confirm-header">
           <img src="/icon128.png" alt="Midscene" className="confirm-logo" />
-          <h2 className="confirm-title">Midscene Bridge</h2>
+          <h2 className="confirm-title">Midscene 桥接</h2>
         </div>
 
         <div className="confirm-content">
-          <p className="confirm-message">
-            Midscene CLI is requesting to control this browser.
-          </p>
+          <p className="confirm-message">Midscene CLI 请求控制此浏览器。</p>
           <div className="server-info">
-            <span className="server-label">Server:</span>
+            <span className="server-label">服务器：</span>
             <span className="server-url">{serverUrl}</span>
           </div>
         </div>
@@ -90,15 +88,15 @@ function ConfirmDialog() {
             checked={rememberChoice}
             onChange={(e) => setRememberChoice(e.target.checked)}
           >
-            Remember this choice
+            记住本次选择
           </Checkbox>
         </div>
 
         <div className="confirm-footer">
           <div className="confirm-buttons">
-            <Button onClick={handleDeny}>Deny ({countdown}s)</Button>
+            <Button onClick={handleDeny}>拒绝（{countdown} 秒）</Button>
             <Button type="primary" onClick={handleAllow}>
-              Allow
+              允许
             </Button>
           </div>
         </div>

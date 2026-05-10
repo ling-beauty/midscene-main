@@ -69,19 +69,19 @@ export function EnvConfig({
       const result = await sdk.runConnectivityTest();
       setConnectivityResult(result);
       if (result.passed) {
-        message.success('Model verification passed');
+        message.success('模型连通性验证通过');
         clearCloseTimer();
         closeTimerRef.current = window.setTimeout(() => {
           setIsModalOpen(false);
           closeTimerRef.current = null;
         }, 2000);
       } else {
-        message.warning('Model verification found issues');
+        message.warning('模型验证存在问题');
       }
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);
-      message.error(`Model verification failed: ${errorMessage}`);
+      message.error(`模型验证失败：${errorMessage}`);
       setConnectivityResult({
         passed: false,
         checks: [
@@ -134,7 +134,7 @@ export function EnvConfig({
     >
       {showModelName ? midsceneModelName : null}
       <Tooltip
-        title="Please set up your environment variables before using."
+        title="使用前请先配置环境变量。"
         placement={tooltipPlacement}
         align={{ offset: [-10, 5] }}
         getPopupContainer={() => componentRef.current as HTMLElement}
@@ -155,12 +155,12 @@ export function EnvConfig({
             onClick={showModal}
             style={{ color: '#006AFF', cursor: 'pointer' }}
           >
-            set up
+            去配置
           </span>
         )}
       </Tooltip>
       <Modal
-        title="Model Env Config"
+        title="模型环境配置"
         open={isModalOpen}
         onOk={handleOk}
         onCancel={handleCancel}
@@ -181,11 +181,11 @@ export function EnvConfig({
                 loading={connectivityLoading}
                 onClick={handleSaveAndRun}
               >
-                Save and Verify Model
+                保存并验证模型
               </Button>
             ) : null}
             <Button key="save" type="primary" onClick={handleOk}>
-              Save
+              保存
             </Button>
           </div>
         }
@@ -204,9 +204,9 @@ export function EnvConfig({
           style={{ whiteSpace: 'nowrap', wordWrap: 'break-word' }}
         />
         <div>
-          <p>The format is KEY=VALUE and separated by new lines.</p>
+          <p>每行一条，格式为 KEY=VALUE。</p>
           <p>
-            These data will be saved <strong>locally in your browser</strong>.
+            这些数据将<strong>保存在本机浏览器本地</strong>。
           </p>
         </div>
         {connectivityResult ? (
@@ -214,9 +214,7 @@ export function EnvConfig({
             type={connectivityResult.passed ? 'success' : 'warning'}
             showIcon
             message={
-              connectivityResult.passed
-                ? 'Model verification passed'
-                : 'Model verification failed'
+              connectivityResult.passed ? '模型验证通过' : '模型验证未通过'
             }
             description={
               <div>
@@ -224,8 +222,8 @@ export function EnvConfig({
                   <div key={item.name}>
                     {item.modelName} ({item.intent}):{' '}
                     {item.passed
-                      ? 'OK.'
-                      : `Failed.${item.message ? ` ${item.message}` : ''}`}
+                      ? '正常。'
+                      : `失败。${item.message ? ` ${item.message}` : ''}`}
                   </div>
                 ))}
               </div>

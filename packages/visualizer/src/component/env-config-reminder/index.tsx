@@ -22,7 +22,7 @@ export const EnvConfigReminder: React.FC<EnvConfigReminderProps> = ({
     <div className={`env-config-reminder ${className}`}>
       <ExclamationCircleFilled className="reminder-icon" />
       <span className="reminder-text">
-        Please set up your environment variables before using.
+        使用前请先配置环境变量（模型 Key 等）。
       </span>
       <EnvConfig mode="text" showTooltipWhenEmpty={false} />
     </div>

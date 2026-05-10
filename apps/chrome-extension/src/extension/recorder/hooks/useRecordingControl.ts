@@ -64,7 +64,7 @@ export const useRecordingControl = (
 
     if (!currentTab?.id) {
       recordLogger.error('No active tab found for stopping recording');
-      message.error('No active tab found');
+      message.error('未找到活动标签页');
       return;
     }
 
@@ -82,7 +82,7 @@ export const useRecordingControl = (
       } catch (error: any) {
         // If content script is not available, just stop recording on our side
         if (error.message?.includes('Receiving end does not exist')) {
-          message.warning('Recording stopped (page may have been refreshed)');
+          message.warning('录制已停止（页面可能已刷新）');
         } else {
           recordLogger.error('Error sending stop message', undefined, error);
           throw error;
@@ -112,7 +112,7 @@ export const useRecordingControl = (
               eventsCount: events.length,
             });
             const hideLoadingMessage = message.loading(
-              'Generating recording title and description...',
+              '正在生成录制标题与描述…',
               0,
             );
             try {
@@ -144,7 +144,7 @@ export const useRecordingControl = (
       }
     } catch (error) {
       recordLogger.error('Failed to stop recording', undefined, error);
-      message.error(`Failed to stop recording: ${error}`);
+      message.error(`停止录制失败：${error}`);
       // Still stop recording on our side even if there was an error
       await setIsRecording(false);
     }
@@ -219,9 +219,7 @@ export const useRecordingControl = (
 
       if (!isExtensionMode) {
         recordLogger.error('Not in extension environment');
-        message.error(
-          'Recording is only available in Chrome extension environment',
-        );
+        message.error('录制功能仅在 Chrome 扩展环境中可用');
         return;
       }
 
@@ -234,7 +232,7 @@ export const useRecordingControl = (
         sessionToUse = specificSession;
       } else {
         recordLogger.error('Specified session not found', { sessionId });
-        message.error('Specified session not found');
+        message.error('未找到指定会话');
         return;
       }
 
@@ -247,7 +245,7 @@ export const useRecordingControl = (
 
       if (!currentTab?.id) {
         recordLogger.error('No active tab found for starting recording');
-        message.error('No active tab found');
+        message.error('未找到活动标签页');
         return;
       }
 
@@ -276,11 +274,11 @@ export const useRecordingControl = (
           // Load existing events for continuation
           setEvents(sessionToUse.events);
         }
-        message.success('Recording started');
+        message.success('录制已开始');
       } catch (error) {
         recordLogger.error('Failed to start recording', undefined, error);
         message.error(
-          'Failed to start recording. Please ensure you are on a regular web page (not Chrome internal pages) and try again.',
+          '开始录制失败。请确保当前为普通网页（非 Chrome 内部页面）后重试。',
         );
       }
     },
@@ -299,7 +297,7 @@ export const useRecordingControl = (
   // Export current events
   const exportEvents = useCallback(() => {
     if (events.length === 0) {
-      message.warning('No events to export');
+      message.warning('没有可导出的事件');
       return;
     }
 

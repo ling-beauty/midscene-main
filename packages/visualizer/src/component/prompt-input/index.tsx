@@ -293,25 +293,25 @@ export const PromptInput: React.FC<PromptInputProps> = ({
     () => [
       {
         key: 'interaction-group',
-        label: 'Interaction APIs',
+        label: '交互类 API',
         match: (api: string) =>
           apiMetadata[api as keyof typeof apiMetadata]?.group === 'interaction',
       },
       {
         key: 'extraction-group',
-        label: 'Data Extraction APIs',
+        label: '数据提取 API',
         match: (api: string) =>
           apiMetadata[api as keyof typeof apiMetadata]?.group === 'extraction',
       },
       {
         key: 'validation-group',
-        label: 'Validation APIs',
+        label: '校验 API',
         match: (api: string) =>
           apiMetadata[api as keyof typeof apiMetadata]?.group === 'validation',
       },
       {
         key: 'device-specific-group',
-        label: 'Device-Specific APIs',
+        label: '设备相关 API',
         match: (api: string) => !apiMetadata[api as keyof typeof apiMetadata],
       },
     ],
@@ -352,7 +352,7 @@ export const PromptInput: React.FC<PromptInputProps> = ({
       items.push({
         key: 'primary-group',
         type: 'group',
-        label: 'Primary APIs',
+        label: '常用 API',
         children: primaryActions.map(buildApiMenuItem),
       });
     }
@@ -803,10 +803,10 @@ export const PromptInput: React.FC<PromptInputProps> = ({
 
             // Fallback to default placeholders
             if (isLocateFieldFlag) {
-              return 'Describe the element you want to interact with';
+              return '描述你要操作的元素';
             } else {
-              if (key === 'keyName') return 'Enter key name or text to type';
-              if (key === 'value') return 'Enter text to input';
+              if (key === 'keyName') return '输入按键名或要键入的文本';
+              if (key === 'value') return '输入要填入的文本';
               return `Enter ${key}`;
             }
           })();
@@ -888,7 +888,7 @@ export const PromptInput: React.FC<PromptInputProps> = ({
 
             // For locate fields, provide a default placeholder
             if (isLocateFieldFlag) {
-              return 'Describe the element you want to interact with';
+              return '描述你要操作的元素';
             }
 
             return undefined;
@@ -991,11 +991,11 @@ export const PromptInput: React.FC<PromptInputProps> = ({
 
     if (dryMode) {
       return selectedType === 'aiAct' ? (
-        <Tooltip title="Start executing until some interaction actions need to be performed. You can see the process of planning and locating.">
-          {runButton('Dry Run')}
+        <Tooltip title="开始执行，直到需要真实交互为止，可观察规划与定位过程。">
+          {runButton('试运行')}
         </Tooltip>
       ) : (
-        runButton('Run')
+        runButton('运行')
       );
     }
 
@@ -1006,12 +1006,12 @@ export const PromptInput: React.FC<PromptInputProps> = ({
           onClick={onStop}
           style={{ borderRadius: 20, zIndex: 999 }}
         >
-          Stop
+          停止
         </Button>
       );
     }
 
-    return runButton('Run');
+    return runButton('运行');
   }, [
     dryMode,
     loading,
@@ -1037,18 +1037,18 @@ export const PromptInput: React.FC<PromptInputProps> = ({
 
     if (dryMode) {
       return selectedType === 'aiAct' ? (
-        <Tooltip title="Start executing until some interaction actions need to be performed. You can see the process of planning and locating.">
-          {runButton('Dry run')}
+        <Tooltip title="开始执行，直到需要真实交互为止，可观察规划与定位过程。">
+          {runButton('试运行')}
         </Tooltip>
       ) : (
-        runButton('Run')
+        runButton('运行')
       );
     }
 
     if (stoppable) {
       return (
         <Button
-          aria-label="Stop running"
+          aria-label="停止运行"
           className="minimal-run-trigger minimal-run-trigger-stop"
           icon={<BorderOutlined />}
           onClick={onStop}
@@ -1056,7 +1056,7 @@ export const PromptInput: React.FC<PromptInputProps> = ({
       );
     }
 
-    return runButton('Run');
+    return runButton('运行');
   }, [
     dryMode,
     loading,
@@ -1110,7 +1110,7 @@ export const PromptInput: React.FC<PromptInputProps> = ({
     )
   ) : (
     <div className="no-input-method">
-      Click "Run" to execute {actionNameForType(selectedType)}
+      点击「运行」以执行：{actionNameForType(selectedType)}
     </div>
   );
   const minimalActionIconSrc =
@@ -1143,7 +1143,7 @@ export const PromptInput: React.FC<PromptInputProps> = ({
                 overlayClassName="more-apis-dropdown"
               >
                 <button
-                  aria-label={`Select action type (current: ${actionButtonLabel})`}
+                  aria-label={`选择操作类型（当前：${actionButtonLabel}）`}
                   className="minimal-action-trigger"
                   disabled={!runButtonEnabled}
                   type="button"
@@ -1279,7 +1279,7 @@ export const PromptInput: React.FC<PromptInputProps> = ({
             >
               {selectedType && !defaultMainButtons.includes(selectedType)
                 ? actionNameForType(selectedType)
-                : 'more'}
+                : '更多'}
               <DownOutlined style={{ fontSize: '10px', marginLeft: '2px' }} />
             </Button>
           </Dropdown>

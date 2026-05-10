@@ -35,6 +35,21 @@ interface BridgeMessageRecord {
 const BRIDGE_SERVER_URL_KEY = 'midscene-bridge-server-url';
 const DEFAULT_SERVER_URL = 'ws://localhost:3766';
 
+function labelForBridgeStatus(status: string): string {
+  switch (status) {
+    case 'closed':
+      return '已停止';
+    case 'listening':
+      return '等待连接';
+    case 'disconnected':
+      return '已断开';
+    case 'connected':
+      return '已连接';
+    default:
+      return status;
+  }
+}
+
 export default function Bridge() {
   const [bridgeStatus, setBridgeStatus] = useState<BridgeStatus>('closed');
   const [messageList, setMessageList] = useState<BridgeMessageItem[]>([]);
@@ -145,7 +160,9 @@ export default function Bridge() {
         console.log('Bridge status changed:', message.status);
         setBridgeStatus(message.status);
         if (message.status !== 'connected') {
-          appendBridgeMessage(`Bridge status changed to ${message.status}`);
+          appendBridgeMessage(
+            `桥接状态已变更为：${labelForBridgeStatus(message.status)}`,
+          );
         }
       } else if (message.type === workerMessageTypes.BRIDGE_MESSAGE) {
         appendBridgeMessage(message.message);
@@ -326,7 +343,7 @@ export default function Bridge() {
   let statusTip: string;
   if (bridgeStatus === 'closed') {
     statusIcon = iconForStatus('failed');
-    statusTip = 'Stopped';
+    statusTip = '已停止';
   } else if (bridgeStatus === 'listening' || bridgeStatus === 'disconnected') {
     statusIcon = (
       <Spin
@@ -335,13 +352,13 @@ export default function Bridge() {
         size="small"
       />
     );
-    statusTip = 'Listening for connection';
+    statusTip = '正在等待连接';
   } else if (bridgeStatus === 'connected') {
     statusIcon = iconForStatus('connected');
-    statusTip = 'Connected';
+    statusTip = '已连接';
   } else {
     statusIcon = iconForStatus('failed');
-    statusTip = `Unknown Status - ${bridgeStatus}`;
+    statusTip = `未知状态 - ${bridgeStatus}`;
   }
 
   return (
@@ -366,18 +383,17 @@ export default function Bridge() {
               <div className="mode-icon">
                 <ApiOutlined style={{ fontSize: '12px' }} />
               </div>
-              <h2 className="mode-title">Bridge Mode</h2>
+              <h2 className="mode-title">桥接模式</h2>
             </div>
             <p className="bridge-mode-description">
-              In Bridge Mode, you can control this browser by the Midscene SDK
-              running in the local terminal. This is useful for interacting both
-              through scripts and manually, or to reuse cookies.{' '}
+              在桥接模式下，你可以通过本地终端中运行的 Midscene SDK
+              控制此浏览器。适合脚本与手动操作结合，或复用 Cookie 等场景。{' '}
               <a
                 href="https://www.midscenejs.com/bridge-mode-by-chrome-extension"
                 target="_blank"
                 rel="noreferrer"
               >
-                More about bridge mode
+                了解桥接模式
               </a>
             </p>
             {/* Server Configuration */}
@@ -392,7 +408,7 @@ export default function Bridge() {
                   className={`server-config-arrow ${isServerConfigExpanded ? 'expanded' : ''}`}
                 />
                 <span className="server-config-title">
-                  Use remote server (optional)
+                  使用远程服务器（可选）
                 </span>
               </div>
               {isServerConfigExpanded && (
@@ -406,9 +422,9 @@ export default function Bridge() {
                   />
                   <small className="server-config-hint">
                     {serverUrl && serverUrl !== DEFAULT_SERVER_URL ? (
-                      <>Remote mode: Connect to {serverUrl}</>
+                      <>远程模式：连接到 {serverUrl}</>
                     ) : (
-                      <>Local mode (default): ws://localhost:3766</>
+                      <>本地模式（默认）：ws://localhost:3766</>
                     )}
                   </small>
                 </div>
@@ -425,7 +441,7 @@ export default function Bridge() {
                         <div className="mode-icon">
                           <ApiOutlined style={{ fontSize: '12px' }} />
                         </div>
-                        <span className="mode-title">Bridge Mode</span>
+                        <span className="mode-title">桥接模式</span>
                       </div>
                       <div className="system-message-content">
                         <div className="message-body">
@@ -459,9 +475,7 @@ export default function Bridge() {
         {(alwaysAllow || alwaysDecline) && (
           <div className="permission-info-container">
             <span className="permission-info-text">
-              {alwaysAllow
-                ? 'Auto-allow is enabled'
-                : 'Auto-decline is enabled'}
+              {alwaysAllow ? '已启用自动允许' : '已启用自动拒绝'}
             </span>
             <Button
               type="link"
@@ -469,7 +483,7 @@ export default function Bridge() {
               onClick={handleResetPermission}
               className="reset-permission-btn"
             >
-              Reset
+              重置
             </Button>
           </div>
         )}
@@ -488,7 +502,7 @@ export default function Bridge() {
             }
             onClick={handleToggleBridge}
           >
-            {isBridgeActive ? 'Stop' : 'Start'}
+            {isBridgeActive ? '停止' : '启动'}
           </Button>
         </div>
       </div>

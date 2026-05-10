@@ -1,6 +1,6 @@
 {
   "name": "Midscene.js",
-  "description": "Open-source SDK for automating web pages using natural language through AI.",
+  "description": "通过 AI 与自然语言自动化网页操作的开源 SDK。",
   "version": "1.53",
   "manifest_version": 3,
   "permissions": [
@@ -34,7 +34,7 @@
   ],
   "action": {
     "default_icon": "icon128.png",
-    "default_title": "Midscene.js"
+    "default_title": "Midscene.js 浏览器扩展"
   },
   "side_panel": {
     "default_path": "./index.html"

@@ -92,12 +92,12 @@ export const ensureScriptInjected = async (
 // Inject content script
 export const injectScript = async (currentTab: chrome.tabs.Tab | null) => {
   if (!isChromeExtension()) {
-    message.error('Chrome extension environment required for script injection');
+    message.error('脚本注入需要在 Chrome 扩展环境中运行');
     return;
   }
 
   if (!currentTab?.id) {
-    message.error('No active tab found');
+    message.error('未找到活动标签页');
     return;
   }
 
@@ -122,18 +122,16 @@ export const injectScript = async (currentTab: chrome.tabs.Tab | null) => {
       error,
     );
     if (error instanceof Error && error.message.includes('Cannot access')) {
-      message.error(
-        'Cannot inject script on this page (Chrome internal pages are restricted)',
-      );
+      message.error('无法在此页面注入脚本（Chrome 内部页面受限制）');
     } else if (
       error instanceof Error &&
       error.message.includes('chrome-extension://')
     ) {
-      message.error('Cannot inject script on Chrome extension pages');
+      message.error('无法在 Chrome 扩展页面注入脚本');
     } else if (error instanceof Error && error.message.includes('chrome://')) {
-      message.error('Cannot inject script on Chrome system pages');
+      message.error('无法在 Chrome 系统页面注入脚本');
     } else {
-      message.error(`Failed to inject recording script: ${error}`);
+      message.error(`注入录制脚本失败：${error}`);
     }
   }
 };
@@ -144,7 +142,7 @@ export const exportEventsToFile = (
   sessionName: string,
 ) => {
   if (events.length === 0) {
-    message.warning('No events to export');
+    message.warning('没有可导出的事件');
     return;
   }
 
@@ -158,7 +156,7 @@ export const exportEventsToFile = (
   link.click();
 
   URL.revokeObjectURL(url);
-  message.success(`Events from "${sessionName}" exported successfully`);
+  message.success(`「${sessionName}」的事件已导出`);
 };
 
 export const generateSessionName = () => {
@@ -796,7 +794,7 @@ export const exportAllEventsToZip = async (sessions: RecordingSession[]) => {
     );
 
     if (sessionsWithEvents.length === 0) {
-      message.warning('No sessions with events to export');
+      message.warning('没有包含事件的会话可导出');
       return;
     }
 
@@ -847,9 +845,9 @@ ${markdownContent.replace('# Test Events Report\n\n', '')}`;
     const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
     saveAs(zipBlob, `midscene-test-events-${timestamp}.zip`);
 
-    message.success('All events exported successfully!');
+    message.success('全部事件已导出！');
   } catch (error) {
     console.error('Error exporting all events:', error);
-    message.error('Failed to export events');
+    message.error('导出事件失败');
   }
 };

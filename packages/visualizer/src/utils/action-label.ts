@@ -1,13 +1,31 @@
+/** 主界面类型按钮、下拉菜单等处的显示名称 */
+const ACTION_TYPE_LABELS: Record<string, string> = {
+  aiAct: '操作',
+  aiTap: '点击',
+  aiQuery: '查询',
+  aiAssert: '断言',
+  aiDoubleClick: '双击',
+  aiHover: '悬停',
+  aiInput: '输入',
+  aiRightClick: '右键',
+  aiKeyboardPress: '按键',
+  aiScroll: '滚动',
+  aiLocate: '定位',
+  aiBoolean: '是非',
+  aiNumber: '数字',
+  aiString: '文本',
+  aiAsk: '提问',
+  aiWaitFor: '等待',
+};
+
 export const actionNameForType = (type: string) => {
   if (!type) return '';
-  if (type === 'aiAct') return 'Action';
+  const mapped = ACTION_TYPE_LABELS[type];
+  if (mapped) return mapped;
 
-  // Remove 'ai' prefix and convert camelCase to space-separated words
   const typeWithoutAi = type.startsWith('ai') ? type.slice(2) : type;
 
-  // Special handling for iOS-specific actions to preserve their full names
   if (typeWithoutAi.startsWith('IOS')) {
-    // For IOS actions, keep IOS as a unit and add spaces before remaining capital letters
     return typeWithoutAi
       .substring(3)
       .replace(/([A-Z])/g, ' $1')
@@ -16,12 +34,9 @@ export const actionNameForType = (type: string) => {
   }
 
   const fullName = typeWithoutAi.replace(/([A-Z])/g, ' $1').trim();
-
-  // For long names, keep the last 3 words to make them shorter
   const words = fullName.split(' ');
   const result = words.length > 3 ? words.slice(-3).join(' ') : fullName;
 
-  // Capitalize the first letter of each word for consistent display
   return result.replace(/\b\w/g, (c) => c.toUpperCase());
 };
 
@@ -32,12 +47,12 @@ export const actionNameForType = (type: string) => {
  *   1. `overrideLabel` — when provided, it wins unconditionally. This lets an
  *      embedding host pin a stable label regardless of the current type.
  *   2. `actionNameForType(type)` — the auto-derived label for the selected type.
- *   3. Literal `'Action'` — last-resort fallback when neither is available.
+ *   3. Literal `'操作'` — last-resort fallback when neither is available.
  */
 export const getPromptInputActionLabel = (
   type: string,
   overrideLabel?: string,
 ) => {
   if (overrideLabel) return overrideLabel;
-  return actionNameForType(type) || 'Action';
+  return actionNameForType(type) || '操作';
 };
